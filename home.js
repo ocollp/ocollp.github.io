@@ -23,7 +23,6 @@
     screen.classList.remove('ready', 'over');
     screen.classList.add('booting');
     void screen.offsetWidth;
-    timer = setTimeout(ready, reduced ? 0 : 2200);
   };
 
   const gameOver = () => {
@@ -31,15 +30,15 @@
     screen.classList.remove('booting', 'ready');
     screen.classList.add('over');
   };
+  screen.addEventListener('click', (e) => { if (!e.target.closest('a') && screen.classList.contains('booting')) ready(); });
   device.querySelector('.power').addEventListener('click', () => {
     if (screen.classList.contains('over')) boot(); else gameOver();
   });
 
   const press = (key) => {
     if (screen.classList.contains('over')) { if (key === 'start' || key === 'a') boot(); return; }
-    if (!screen.classList.contains('ready') && key !== 'start' && key !== 'b' && key !== 'select') {
-      clearTimeout(timer);
-      ready();
+    if (!screen.classList.contains('ready')) {
+      if (key === 'a') ready();
       return;
     }
     if (key === 'up' || key === 'left') select(index - 1);
@@ -56,6 +55,7 @@
   device.querySelectorAll('[data-key]').forEach((btn) => {
     btn.addEventListener('click', () => press(btn.dataset.key));
   });
+  device.querySelector('.game-menu .back').addEventListener('click', (e) => { e.preventDefault(); boot(); });
   links.forEach((a, n) => {
     a.addEventListener('focus', () => select(n));
     a.addEventListener('mouseenter', () => select(n));

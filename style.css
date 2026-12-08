@@ -279,3 +279,26 @@ html.warp-in body::after{background:#120e16}
 .power::before{content:"";position:absolute;left:-3cqw;right:-3cqw;top:-4cqw;bottom:-4cqw}
 .menu-screen{box-sizing:border-box;height:100%;display:flex;flex-direction:column;justify-content:center}.boot{text-transform:none}
 nav .game-menu{box-shadow:none;border:0;outline:0;background:transparent}
+/* Boot: Game Boy Camera style photo with hello world */
+.boot-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated;z-index:1;opacity:0}
+.boot{z-index:2;top:auto;bottom:4cqw;text-shadow:.45cqw .45cqw 0 var(--lcd3),-.45cqw 0 0 var(--lcd3),0 -.45cqw 0 var(--lcd3),.45cqw 0 0 var(--lcd3)}
+.screen.booting .boot-photo{animation:photo-in .9s steps(8) both}
+.screen.booting .boot{animation:boot-drop 1.4s steps(14) .9s both,boot-flash .5s 2.3s steps(2) 1}
+@keyframes photo-in{from{opacity:1;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(0)}}
+@keyframes boot-drop{from{opacity:1;transform:translateY(-40cqw)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.screen.booting .boot-photo{animation:none;opacity:1}}
+/* Boot photo smaller, framed, waits for A */
+.boot-photo{inset:auto;left:50%;top:3.5cqw;width:38cqw;height:auto;aspect-ratio:128/112;transform:translateX(-50%);box-shadow:0 0 0 .8cqw var(--lcd0),0 0 0 1.4cqw var(--lcd3)}
+.boot{top:43cqw;bottom:auto;font-size:3.6cqw}
+.boot-press{position:absolute;left:0;right:0;top:50cqw;margin:0;text-align:center;font-size:2.4cqw;color:var(--lcd0);opacity:0;z-index:2}
+.screen.booting .boot-press{animation:press-show 0s 2.4s forwards,blink 1s 2.4s steps(2) infinite}
+.screen.booting{cursor:pointer}
+@keyframes press-show{to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.screen.booting .boot-press{animation:none;opacity:1}}
+.screen.booting .boot-press{animation:press-blink 1s 2.4s steps(1) infinite}
+@keyframes press-blink{0%{opacity:1}50%{opacity:0}}
+/* Center the menu list in the screen */
+nav .game-menu{padding:0;margin:0 auto;width:max-content;display:flex;flex-direction:column;gap:2.6cqw}
+nav .game-menu li{margin:0}
+.menu-screen .press{position:absolute;left:0;right:0;bottom:3cqw;margin:0;text-align:center}
+.boot{top:39.4cqw}.boot-press{top:48.6cqw}
