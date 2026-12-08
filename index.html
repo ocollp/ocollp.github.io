@@ -1,8 +1,42 @@
 <!doctype html>
 <html lang="es">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Olga Coll</title><meta name="description" content="El espacio personal de Olga Coll: proyectos y notas."><link rel="stylesheet" href="style.css"><link rel="icon" href="favicon.svg" type="image/svg+xml"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Olga Coll</title><meta name="description" content="El espacio personal de Olga Coll: proyectos y notas."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"><link rel="stylesheet" href="/style.css"><link rel="icon" href="/favicon-avatar.png" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
 <body>
-<header><nav class="nav" aria-label="Principal"><a class="brand" href="index.html" aria-current="page">Olga Coll</a><div class="links"><a href="blog.html">Blog</a><a href="projects.html">Projects</a></div></nav></header>
-<main><p class="intro"><span lang="en">Born in Menorca, based in Barcelona. I studied software development, somehow ended up writing prompts, and am still figuring out what I'm doing in tech.</span></p><img class="portrait" src="assets/olga-childhood.png" alt="Olga as a child with a toy computer" width="280" height="280"></main>
-<footer><span>Olga Coll</span><a href="https://github.com/ocollp">GitHub ↗</a></footer>
+<header><nav class="nav" aria-label="Principal"><a class="brand" href="/" aria-current="page">Olga Coll</a><div class="links"><a href="/blog/">Blog</a><a href="/projects/">Projects</a><a href="https://github.com/ocollp" target="_blank" rel="noopener">GitHub</a></div></nav></header>
+<main class="home">
+<div class="handheld" data-shell="pink">
+    <button class="power" type="button" aria-label="Power"></button>
+  <div class="bezel">
+    <span class="led" aria-hidden="true"></span><span class="led-label" aria-hidden="true">POWER</span>
+    <div class="screen" aria-live="polite">
+      <div class="boot" aria-hidden="true">hello world</div>
+      <div class="menu-screen">
+        <nav aria-label="Menú de la consola"><ul class="game-menu">
+          <li><a href="/blog/">BLOG</a></li>
+          <li><a href="/projects/">PROJECTS</a></li>
+          <li><a href="https://github.com/ocollp" target="_blank" rel="noopener">GITHUB</a></li>
+        </ul></nav>
+        <p class="press" aria-hidden="true">PRESS A</p>
+      </div>
+      <div class="game-over" aria-hidden="true"><p>GAME<br>OVER</p><span>PRESS START</span></div>
+    </div>
+    <p class="bezel-label" aria-hidden="true">GAME <span>G</span><span>I</span><span>R</span><span>L</span></p>
+  </div>
+  <div class="dpad" aria-label="Creueta">
+    <button type="button" class="up" data-key="up" aria-label="Amunt"></button>
+    <button type="button" class="down" data-key="down" aria-label="Avall"></button>
+    <button type="button" class="left" data-key="left" aria-label="Esquerra"></button>
+    <button type="button" class="right" data-key="right" aria-label="Dreta"></button>
+    <span class="dpad-center" aria-hidden="true"></span>
+  </div>
+  <button type="button" class="ab b" data-key="b" aria-label="Botó B: tornar a encendre">B</button>
+  <button type="button" class="ab a" data-key="a" aria-label="Botó A: obrir l'opció seleccionada">A</button>
+  <button type="button" class="pill select" data-key="select" aria-label="Select: canviar el color de la consola"><span>SELECT</span></button>
+  <button type="button" class="pill start" data-key="start" aria-label="Start: tornar a encendre"><span>START</span></button>
+  <span class="speaker" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+</div>
+<p class="intro dialog"><span lang="en">Born in Menorca, based in Barcelona. I studied software development, somehow ended up writing prompts, and am still figuring out what I'm doing in tech.</span><span class="dialog-next" aria-hidden="true">▼</span></p>
+</main>
+<footer><span>Olga Coll</span></footer>
+<script src="/home.js"></script>
 </body></html>
