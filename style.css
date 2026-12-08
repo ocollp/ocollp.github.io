@@ -302,3 +302,20 @@ nav .game-menu{padding:0;margin:0 auto;width:max-content;display:flex;flex-direc
 nav .game-menu li{margin:0}
 .menu-screen .press{position:absolute;left:0;right:0;bottom:3cqw;margin:0;text-align:center}
 .boot{top:39.4cqw}.boot-press{top:48.6cqw}
+/* Mobile: tighter vertical spacing on the home page */
+@media(max-width:600px){
+  main.home{padding-top:10px;padding-bottom:16px;min-height:0}
+  .home .intro.dialog{margin-top:28px;margin-bottom:8px}
+  body:has(main.home) footer{margin-top:0}
+}
+/* End of projects: wilted plant + joke */
+.projects-end{display:flex;align-items:center;justify-content:center;gap:20px;margin:56px 0 20px;text-align:left}
+.projects-end .wilted-plant{width:84px;margin:0;flex:none}
+.projects-end h2{font-size:13px;line-height:1.8;font-weight:400;margin:0;max-width:300px;color:var(--muted)}
+.projects-end{margin:8px 0 0}
+main:has(.projects-end){padding-bottom:16px}
+body:has(.projects-end) footer{margin-top:0}
+main:has(.projects-end) ul > li:last-child{padding-bottom:4px}
+.projects-end{margin-top:0}
+main:has(.projects-end){padding-bottom:32px}
+.projects-end{flex-direction:column;gap:10px;text-align:center}.projects-end h2{max-width:none}
