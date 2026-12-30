@@ -83,7 +83,7 @@ footer{padding-top:32px;padding-bottom:32px;gap:24px;margin-top:24px}
 .project-shot{display:block;margin:0 0 20px;border:1px solid var(--line);border-radius:6px;overflow:hidden}
 .project-shot img{display:block;width:100%;height:auto;transition:opacity .2s}
 .project-shot:hover img{opacity:.85}
-:root{--pixel:'Press Start 2P',ui-monospace,monospace;--pink:#ff6fae}
+:root{--pixel:'Press Start 2P',ui-monospace,monospace;--pink:var(--tint)}
 .home{display:flex;flex-direction:column;align-items:center}
 /* Retro touches site-wide */
 .brand,h1{font-family:var(--pixel);letter-spacing:.02em}
@@ -206,3 +206,5 @@ html{background:#120e16}
 }
 @keyframes page-out{to{opacity:0}}
 @keyframes page-in{from{opacity:0}}
+/* Header: the current page's mark sits under its text, centred */
+.nav .links a:hover::before,.nav .links a[aria-current=page]::before{content:"▲";left:0;right:0;top:calc(100% + 5px);font-size:8px;line-height:1;text-align:center}
