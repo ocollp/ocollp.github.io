@@ -77,12 +77,13 @@ main.home{flex:1;min-height:0;width:100%;max-width:none;margin:0;padding:0;conta
 @keyframes type-in{from{opacity:1;clip-path:inset(-1cqw 100% -1cqw 0)}to{opacity:1;clip-path:inset(-1cqw)}}
 @keyframes press-blink{0%{opacity:1}50%{opacity:0}}
 
-/* 2. About text: RPG-style box filling the screen */
-.about{position:absolute;inset:3.6cqw;z-index:2;display:none;padding:6.4cqw 5cqw 0;background:#0f0c14;box-shadow:inset 0 0 0 .6cqw #0f0c14,inset 0 0 0 1.4cqw var(--pink),0 -1.2cqw 0 #f6f3ee,0 1.2cqw 0 #f6f3ee,-1.2cqw 0 0 #f6f3ee,1.2cqw 0 0 #f6f3ee}
+/* 2. About text: RPG-style dialogue box, with the photo staying above it */
+.screen.about-on .boot-photo{opacity:1;top:3.4cqw}
+.about{position:absolute;inset:auto 3cqw 3cqw;height:34cqw;z-index:2;display:none;padding:5cqw 4.6cqw 0;background:#0f0c14;box-shadow:inset 0 0 0 .6cqw #0f0c14,inset 0 0 0 1.4cqw var(--pink),0 -1.2cqw 0 #f6f3ee,0 1.2cqw 0 #f6f3ee,-1.2cqw 0 0 #f6f3ee,1.2cqw 0 0 #f6f3ee}
 .screen.about-on .about{display:block}
-.about-text{font-size:4cqw;line-height:1.85}
+.about-text{font-size:3.6cqw;line-height:1.7}
 .untyped{visibility:hidden}
-.about-next{position:absolute;right:3cqw;bottom:2.4cqw;font-size:3.4cqw;line-height:1;color:var(--pink);visibility:hidden}
+.about-next{position:absolute;right:2.6cqw;bottom:2.2cqw;font-size:3cqw;line-height:1;color:var(--pink);visibility:hidden}
 .screen.typed .about-next{visibility:visible;animation:press-blink 1s steps(1) infinite}
 
 /* 3. Menu */

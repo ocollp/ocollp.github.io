@@ -59,27 +59,30 @@
     screen.classList.add('ready');
   };
 
-  // About text: fills the screen, typed letter by letter in one go. The untyped
+  // About text: a dialogue box under the photo, one <span> of the HTML at a time,
+  // typed letter by letter; A turns to the next one. The untyped
   // rest stays in place but invisible, so words don't jump lines while typing.
   const aboutText = device.querySelector('.about-text');
-  const bioText = aboutText.textContent;
+  const pages = [...aboutText.children].map((el) => el.textContent);
+  let page = 0;
   const rest = document.createElement('span');
   rest.className = 'untyped';
   const showTyped = (n) => {
-    rest.textContent = bioText.slice(n);
-    aboutText.replaceChildren(bioText.slice(0, n), rest);
-    screen.classList.toggle('typed', n >= bioText.length);
+    rest.textContent = pages[page].slice(n);
+    aboutText.replaceChildren(pages[page].slice(0, n), rest);
+    screen.classList.toggle('typed', n >= pages[page].length);
   };
-  const about = (instant = reduced) => {
+  const about = (instant = reduced, at = 0) => {
     clearTimeout(timer);
+    page = at;
     screen.classList.remove('booting');
     screen.classList.add('about-on');
     try { sessionStorage.setItem('intro', 'seen'); } catch {}
-    if (instant) { showTyped(bioText.length); return; }
+    if (instant) { showTyped(pages[page].length); return; }
     let n = 0;
     const step = () => {
       showTyped(n);
-      if (n++ < bioText.length) timer = setTimeout(step, 35);
+      if (n++ < pages[page].length) timer = setTimeout(step, 35);
     };
     step();
   };
@@ -87,10 +90,12 @@
   // Photo -> bio (A while typing shows it whole) -> menu.
   const advance = () => {
     if (screen.classList.contains('booting')) about();
-    else if (screen.classList.contains('typed')) ready();
+    else if (screen.classList.contains('typed')) {
+      if (page < pages.length - 1) about(reduced, page + 1); else ready();
+    }
     else if (screen.classList.contains('about-on')) {
       clearTimeout(timer);
-      showTyped(bioText.length);
+      showTyped(pages[page].length);
     }
   };
 
