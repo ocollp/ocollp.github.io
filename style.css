@@ -206,5 +206,18 @@ html{background:#120e16}
 }
 @keyframes page-out{to{opacity:0}}
 @keyframes page-in{from{opacity:0}}
-/* Header: the current page's mark sits under its text, centred */
-.nav .links a:hover::before,.nav .links a[aria-current=page]::before{content:"▲";left:0;right:0;top:calc(100% + 5px);font-size:8px;line-height:1;text-align:center}
+/* Header links as pixel buttons; the current page stays pressed, with its mark underneath */
+.nav .links,.nav .links:has(.color-toggle:not([hidden])){gap:16px}
+.nav .links a{padding:9px 10px 8px;font-size:10px;line-height:1.2;background:#241c2e;box-shadow:0 -2px 0 var(--tint),0 2px 0 var(--tint),-2px 0 0 var(--tint),2px 0 0 var(--tint),0 6px 0 color-mix(in srgb,var(--tint) 45%,#000)}
+.nav .links a:hover,.nav .links a[aria-current=page]{background:var(--tint);color:#120e16}
+.nav .links a:active,.nav .links a[aria-current=page]{transform:translateY(3px);box-shadow:0 -2px 0 var(--tint),0 2px 0 var(--tint),-2px 0 0 var(--tint),2px 0 0 var(--tint),0 3px 0 color-mix(in srgb,var(--tint) 45%,#000)}
+.nav .links a:hover::before{content:none}
+.nav .links a[aria-current=page]::before{content:"▲";left:0;right:0;top:calc(100% + 8px);font-size:8px;line-height:1;text-align:center;color:var(--tint)}
+@media(max-width:560px){
+  .nav .links,.nav .links:has(.color-toggle:not([hidden])){gap:11px}
+  .nav .links a{padding:9px 7px 8px;font-size:9px}
+}
+@media(max-width:350px){
+  .nav .links,.nav .links:has(.color-toggle:not([hidden])){gap:8px}
+  .nav .links a{padding:8px 5px 7px;font-size:8px}
+}
