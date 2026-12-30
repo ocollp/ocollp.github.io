@@ -188,7 +188,8 @@
     setTimeout(go, 1400); // in case the animation can't run (background tab)
   };
 
-  const isWarpLink = (a) => a && a.origin === location.origin && !a.target && /^\/(blog|projects)\/?$/.test(a.pathname);
+  // Only from the console's own menu: the header links change page at once.
+  const isWarpLink = (a) => a && !a.closest('.nav') && a.origin === location.origin && !a.target && /^\/(blog|projects)\/?$/.test(a.pathname);
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a');
     if (!isWarpLink(a) || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
