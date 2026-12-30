@@ -59,43 +59,38 @@
     screen.classList.add('ready');
   };
 
-  // About text: a small text box under the photo, one page at a time, typed
-  // letter by letter. The untyped rest stays in place but invisible, so words
-  // don't jump to the next line while typing.
+  // About text: fills the screen, typed letter by letter in one go. The untyped
+  // rest stays in place but invisible, so words don't jump lines while typing.
   const aboutText = device.querySelector('.about-text');
-  const pages = [...aboutText.children].map((el) => el.textContent);
+  const bioText = aboutText.textContent;
   const rest = document.createElement('span');
   rest.className = 'untyped';
-  let page = 0;
   const showTyped = (n) => {
-    const text = pages[page];
-    rest.textContent = text.slice(n);
-    aboutText.replaceChildren(text.slice(0, n), rest);
-    screen.classList.toggle('typed', n >= text.length);
+    rest.textContent = bioText.slice(n);
+    aboutText.replaceChildren(bioText.slice(0, n), rest);
+    screen.classList.toggle('typed', n >= bioText.length);
   };
-  const about = (i, instant = reduced) => {
+  const about = (instant = reduced) => {
     clearTimeout(timer);
-    page = i;
     screen.classList.remove('booting');
     screen.classList.add('about-on');
     try { sessionStorage.setItem('intro', 'seen'); } catch {}
-    if (instant) { showTyped(pages[page].length); return; }
+    if (instant) { showTyped(bioText.length); return; }
     let n = 0;
     const step = () => {
       showTyped(n);
-      if (n++ < pages[page].length) timer = setTimeout(step, 35);
+      if (n++ < bioText.length) timer = setTimeout(step, 35);
     };
     step();
   };
 
-  // Photo -> text pages (A while typing shows the whole page) -> menu.
+  // Photo -> bio (A while typing shows it whole) -> menu.
   const advance = () => {
-    if (screen.classList.contains('booting')) about(0);
-    else if (screen.classList.contains('typed')) {
-      if (page + 1 < pages.length) about(page + 1); else ready();
-    } else if (screen.classList.contains('about-on')) {
+    if (screen.classList.contains('booting')) about();
+    else if (screen.classList.contains('typed')) ready();
+    else if (screen.classList.contains('about-on')) {
       clearTimeout(timer);
-      showTyped(pages[page].length);
+      showTyped(bioText.length);
     }
   };
 
@@ -111,7 +106,7 @@
   const bio = () => {
     screen.classList.remove('booting', 'ready', 'over', 'typed');
     introOver(true);
-    about(0, true);
+    about(true);
   };
   homeLink.addEventListener('click', (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey) return;
@@ -199,6 +194,10 @@
     if (!isWarpLink(a) || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
     e.preventDefault();
     warp(a.href);
+  });
+
+  addEventListener('pageswap', (e) => {
+    if (document.body.classList.contains('warping')) e.viewTransition?.skipTransition();
   });
 
   addEventListener('pageshow', (e) => {

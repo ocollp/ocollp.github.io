@@ -194,3 +194,15 @@ main:has(.projects-end){padding-bottom:32px}
   .nav .links,.nav .links:has(.color-toggle:not([hidden])){gap:9px}
   .nav .links a{font-size:7px}
 }
+/* Between pages: a soft fade, with the menu staying put. The console's zoom
+   into Blog and Projects has its own ending, so home.js skips the fade there. */
+html{background:#120e16}
+@media(prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  .nav{view-transition-name:nav}
+  ::view-transition-old(root){animation:page-out .3s ease-in both}
+  ::view-transition-new(root){animation:page-in .6s ease-out .2s both}
+  ::view-transition-group(nav){animation-duration:.4s}
+}
+@keyframes page-out{to{opacity:0}}
+@keyframes page-in{from{opacity:0}}
