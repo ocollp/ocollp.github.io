@@ -170,13 +170,27 @@ main:has(.projects-end){padding-bottom:32px}
 @keyframes star-hop{0%,100%{transform:none}25%{transform:translateY(-4px) rotate(-14deg)}50%{transform:none}75%{transform:translateY(-4px) rotate(14deg)}}
 @media(prefers-reduced-motion:reduce){.color-toggle img,.color-toggle[aria-pressed=true] img{animation:none}}
 @media(max-width:560px){.links:has(.color-toggle:not([hidden])){gap:10px}}
-/* Console colour, set by theme.js: header text on dark (--tint) and on white (--tint-ink) */
-:root{--tint:#c9a4f2;--tint-ink:#6f3fb4}
-[data-shell=pink]{--tint:#ff9cc4;--tint-ink:#b42a68}
-[data-shell=orange]{--tint:#ffab84;--tint-ink:#ad4316}
-[data-shell=green]{--tint:#8fd89a;--tint-ink:#2a7536}
-[data-shell=teal]{--tint:#74d3d3;--tint-ink:#0f6d75}
-[data-shell=blue]{--tint:#9db8ff;--tint-ink:#3556c0}
+/* Console colour, set by theme.js: tints the header text */
+:root{--tint:#c9a4f2}
+[data-shell=pink]{--tint:#ff9cc4}
+[data-shell=orange]{--tint:#ffab84}
+[data-shell=green]{--tint:#8fd89a}
+[data-shell=teal]{--tint:#74d3d3}
+[data-shell=blue]{--tint:#9db8ff}
 .nav .brand,.nav .links a{color:var(--tint);transition:color .3s}
 .nav .brand:hover,.nav .links a:hover{color:var(--ink)}
 .nav .links a:hover::before,.nav .links a[aria-current=page]::before{color:inherit}
+/* Phones: four links next to the name, on one line */
+.nav .brand{white-space:nowrap}
+@media(max-width:560px){
+  .nav{gap:10px;padding-left:18px;padding-right:18px}
+  .nav .links,.nav .links:has(.color-toggle:not([hidden])){gap:12px}
+  .nav .links a{font-size:8px}
+  .nav .links a:hover::before,.nav .links a[aria-current=page]::before{left:-9px;font-size:6px}
+}
+@media(max-width:350px){
+  .nav{gap:8px;padding-left:12px;padding-right:12px}
+  .nav .brand{font-size:8px}
+  .nav .links,.nav .links:has(.color-toggle:not([hidden])){gap:9px}
+  .nav .links a{font-size:7px}
+}

@@ -17,13 +17,43 @@
   };
   swatches.forEach((b) => b.addEventListener('click', () => paint(b.dataset.shellPick)));
   paint(document.documentElement.dataset.shell);
+  const nextShell = (step) => {
+    const i = shells.indexOf(document.documentElement.dataset.shell);
+    paint(shells[(i + step + shells.length) % shells.length]);
+  };
+
+  // Touch: swipe the console left or right to change its colour.
+  let from = null;
+  let swipedAt = 0;
+  device.addEventListener('touchstart', (e) => {
+    from = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+  }, { passive: true });
+  device.addEventListener('touchcancel', () => { from = null; });
+  device.addEventListener('touchend', (e) => {
+    if (!from) return;
+    const dx = e.changedTouches[0].clientX - from.x;
+    const dy = e.changedTouches[0].clientY - from.y;
+    from = null;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    swipedAt = Date.now();
+    nextShell(dx < 0 ? 1 : -1);
+  });
+  // A swipe that ends on a button must not press it too.
+  device.addEventListener('click', (e) => {
+    if (Date.now() - swipedAt < 400) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
 
   const select = (i) => {
     index = (i + links.length) % links.length;
     links.forEach((a, n) => a.classList.toggle('selected', n === index));
   };
 
+  // "Home" in the top menu only shows once the intro is over.
+  const homeLink = document.querySelector('.home-link');
+  const introOver = (over) => { homeLink.hidden = !over; };
+
   const ready = () => {
+    introOver(true);
     clearTimeout(timer);
     screen.classList.remove('booting', 'about-on', 'typed');
     screen.classList.add('ready');
@@ -37,14 +67,13 @@
   const rest = document.createElement('span');
   rest.className = 'untyped';
   let page = 0;
-  let instant = reduced;
   const showTyped = (n) => {
     const text = pages[page];
     rest.textContent = text.slice(n);
     aboutText.replaceChildren(text.slice(0, n), rest);
     screen.classList.toggle('typed', n >= text.length);
   };
-  const about = (i) => {
+  const about = (i, instant = reduced) => {
     clearTimeout(timer);
     page = i;
     screen.classList.remove('booting');
@@ -72,11 +101,23 @@
 
   const boot = () => {
     clearTimeout(timer);
-    instant = reduced;
+    introOver(false);
     screen.classList.remove('ready', 'over', 'about-on', 'typed');
     screen.classList.add('booting');
     void screen.offsetWidth;
   };
+
+  // The console already on, with the bio waiting on screen.
+  const bio = () => {
+    screen.classList.remove('booting', 'ready', 'over', 'typed');
+    introOver(true);
+    about(0, true);
+  };
+  homeLink.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    bio();
+  });
 
   const gameOver = () => {
     clearTimeout(timer);
@@ -90,7 +131,7 @@
 
   const press = (key) => {
     if (key === 'select') {
-      paint(shells[(shells.indexOf(document.documentElement.dataset.shell) + 1) % shells.length]);
+      nextShell(1);
       return;
     }
     if (screen.classList.contains('over')) { if (key === 'start' || key === 'a') boot(); return; }
@@ -173,5 +214,5 @@
   // console is already on and showing the bio. B, START or BACK replay it.
   let seen = false;
   try { seen = sessionStorage.getItem('intro') === 'seen'; } catch {}
-  if (seen) { instant = true; about(0); } else boot();
+  if (seen) bio(); else boot();
 })();
