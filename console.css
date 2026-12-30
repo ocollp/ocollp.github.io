@@ -61,7 +61,7 @@ body.warping .peek{opacity:0!important;transition:opacity .2s}
 /* Glass */
 .glass{position:absolute;left:7cqw;top:9.2cqw;width:86cqw;height:76cqw;pointer-events:none}
 .glass::after{content:"";position:absolute;inset:0 0 auto;height:71cqw;border-radius:2cqw;background:linear-gradient(118deg,rgba(255,255,255,.1) 0 22%,rgba(255,255,255,.02) 38%,transparent 38.2%);pointer-events:none}
-.wordmark{position:absolute;left:50%;top:63cqw;width:33.4cqw;height:auto;transform:translateX(-50%)}
+.wordmark{position:absolute;left:50%;top:63.4cqw;width:52cqw;height:auto;transform:translateX(-50%)}
 
 /* Screen. Inside it, 1cqw = 1% of the screen width. */
 .screen{--lcd0:#ece7cf;--lcd1:#9da3bd;--lcd3:#151724;--yellow:var(--tint);container-type:size;position:absolute;left:14.45cqw;top:7.95cqw;width:57cqw;height:51cqw;overflow:hidden;border-radius:.4cqw;background:radial-gradient(120% 90% at 50% 40%,#1d2033,#121420);font-family:var(--pixel);color:var(--lcd0);-webkit-font-smoothing:none;pointer-events:auto}
