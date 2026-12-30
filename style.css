@@ -224,3 +224,9 @@ html{background:#120e16}
 }
 /* The dotted background reaches the bottom on short pages too */
 body{min-height:100vh;min-height:100dvh}
+/* Projects: link to the code, a small pixel button like the header's */
+.repo{display:inline-flex;align-items:center;gap:8px;margin:2px 2px 26px;padding:6px 9px 5px;font:9px/1.2 var(--pixel);color:var(--tint);text-decoration:none;background:#241c2e;box-shadow:0 -2px 0 var(--tint),0 2px 0 var(--tint),-2px 0 0 var(--tint),2px 0 0 var(--tint),0 4px 0 color-mix(in srgb,var(--tint) 45%,#000);position:relative}
+.repo::after{content:"";position:absolute;inset:-9px -5px}
+.repo svg{width:14px;height:14px;flex:none}
+.repo:hover{background:var(--tint);color:#120e16}
+.repo:active{transform:translateY(2px);box-shadow:0 -2px 0 var(--tint),0 2px 0 var(--tint),-2px 0 0 var(--tint),2px 0 0 var(--tint)}
