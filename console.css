@@ -71,10 +71,13 @@ main.home{flex:1;min-height:0;width:100%;max-width:none;margin:0;padding:0;conta
 .boot-press{position:absolute;inset:auto 0 6.5cqw;text-align:center;font-size:4.2cqw;line-height:1;opacity:0}
 .screen.booting,.screen.about-on{cursor:pointer}
 .screen.booting .boot-photo{animation:photo-in .9s steps(8) both}
-.screen.booting .boot{animation:type-in .9s steps(8) 1.1s both}
+/* One letter at a time. Not a clip-path: Safari left the last letter cut */
+.screen.booting .boot{opacity:1}
+.boot i{font-style:normal;opacity:0}
+.screen.booting .boot i{animation:letter-in .01s calc(1.1s + var(--n)*.11s) linear forwards}
 .screen.booting .boot-press{animation:press-blink 1s 2.4s steps(1) infinite}
 @keyframes photo-in{from{opacity:1;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(0)}}
-@keyframes type-in{from{opacity:1;clip-path:inset(-1cqw 100% -1cqw 0)}to{opacity:1;clip-path:inset(-1cqw)}}
+@keyframes letter-in{to{opacity:1}}
 @keyframes press-blink{0%{opacity:1}50%{opacity:0}}
 
 /* 2. About text: RPG-style dialogue box, with the photo staying above it */
@@ -109,5 +112,5 @@ body.warping .handheld{will-change:transform;z-index:10}
 
 @media(prefers-reduced-motion:reduce){
   .handheld *,.handheld *::before{animation:none!important;transition:none!important}
-  .screen.booting :is(.boot-photo,.boot,.boot-press){opacity:1}
+  .screen.booting :is(.boot-photo,.boot,.boot i,.boot-press){opacity:1}
 }
