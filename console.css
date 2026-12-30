@@ -78,7 +78,7 @@ body.warping .peek{opacity:0!important;transition:opacity .2s}
 .screen.booting .boot{opacity:1}
 .boot i{font-style:normal;opacity:0}
 .screen.booting .boot i{animation:letter-in .01s calc(1.1s + var(--n)*.11s) linear forwards}
-.screen.booting .boot-press{animation:press-blink 1s 2.4s steps(1) infinite}
+.screen.booting .boot-press{animation:press-blink 1s 2.6s steps(1) infinite}
 @keyframes photo-in{from{opacity:1;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(0)}}
 @keyframes letter-in{to{opacity:1}}
 @keyframes press-blink{0%{opacity:1}50%{opacity:0}}
