@@ -230,3 +230,11 @@ body{min-height:100vh;min-height:100dvh}
 .repo svg{width:14px;height:14px;flex:none}
 .repo:hover{background:var(--tint);color:#120e16}
 .repo:active{transform:translateY(2px);box-shadow:0 -2px 0 var(--tint),0 2px 0 var(--tint),-2px 0 0 var(--tint),2px 0 0 var(--tint)}
+/* Every title in the same pixel type as the page's own */
+.project-list h2,.post-list h2,article h2{font-family:var(--pixel);font-weight:400;font-size:13px;line-height:1.7;letter-spacing:.02em}
+.post-list h2{margin-top:10px}
+@media(max-width:600px){.project-list h2,.post-list h2,article h2{font-size:12px}}
+.project-list h2{flex-wrap:nowrap}
+.project-list h2>*{flex:none}
+.project-list h2>a{flex:0 1 auto;min-width:0}
+.project-list h2 .language{margin-left:0}
