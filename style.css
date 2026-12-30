@@ -171,6 +171,7 @@ main:has(.projects-end){padding-bottom:32px}
 @media(max-width:560px){.links:has(.color-toggle:not([hidden])){gap:10px}}
 /* Console colour, set by theme.js: tints the header text */
 :root{--tint:#c9a4f2}
+[data-shell=purple]{--tint:#c9a4f2}
 [data-shell=pink]{--tint:#ff9cc4}
 [data-shell=orange]{--tint:#ffab84}
 [data-shell=green]{--tint:#8fd89a}

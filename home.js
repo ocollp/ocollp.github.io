@@ -7,43 +7,139 @@
   let index = 0;
   let timer;
 
-  // Console colour: the dots and arrows below, or SELECT. theme.js restores it on load.
-  const swatches = [...document.querySelectorAll('[data-shell-pick]')];
-  const shells = swatches.map((b) => b.dataset.shellPick);
-  const paint = (shell) => {
-    document.documentElement.dataset.shell = shell;
-    swatches.forEach((b) => b.setAttribute('aria-pressed', b.dataset.shellPick === shell));
-    try { localStorage.setItem('shell', shell); } catch {}
-  };
-  swatches.forEach((b) => b.addEventListener('click', () => paint(b.dataset.shellPick)));
-  paint(document.documentElement.dataset.shell);
-  const nextShell = (step) => {
-    const i = shells.indexOf(document.documentElement.dataset.shell);
-    paint(shells[(i + step + shells.length) % shells.length]);
-  };
-
-  document.querySelectorAll('[data-shell-step]').forEach((b) => b.addEventListener('click', () => nextShell(Number(b.dataset.shellStep))));
-
-  // Touch: swipe the console left or right to change its colour.
-  let from = null;
-  let swipedAt = 0;
-  device.addEventListener('touchstart', (e) => {
-    from = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
-  }, { passive: true });
-  device.addEventListener('touchcancel', () => { from = null; });
-  device.addEventListener('touchend', (e) => {
-    if (!from) return;
-    const dx = e.changedTouches[0].clientX - from.x;
-    const dy = e.changedTouches[0].clientY - from.y;
-    from = null;
-    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-    swipedAt = Date.now();
-    nextShell(dx < 0 ? 1 : -1);
+  // Console colour: the neighbours peek in at both sides. Dragging moves them all
+  // with the finger; on release a spring carries the speed on. Whichever console
+  // is nearest the centre is the real one, the rest are still copies.
+  // theme.js restores the colour on load.
+  const stage = device.parentElement;
+  const root = document.documentElement;
+  const shells = ['purple', 'pink', 'orange', 'green', 'teal', 'blue'];
+  const shellAt = (d) => shells[(shells.indexOf(root.dataset.shell) + d + shells.length * 2) % shells.length];
+  const peeks = [-2, -1, 1, 2].map((slot) => {
+    const el = device.cloneNode(true);
+    el.classList.add('peek');
+    el.setAttribute('aria-hidden', 'true');
+    [...el.children].forEach((c) => { c.inert = true; });
+    stage.append(el);
+    return { slot, el, screen: el.querySelector('.screen'), text: el.querySelector('.about-text'), links: [...el.querySelectorAll('.game-menu a')] };
   });
-  // A swipe that ends on a button must not press it too.
-  device.addEventListener('click', (e) => {
-    if (Date.now() - swipedAt < 400) { e.preventDefault(); e.stopPropagation(); }
+  const dress = () => peeks.forEach((p) => { p.el.dataset.shell = shellAt(p.slot); });
+  const mirror = () => peeks.forEach((p) => {
+    p.screen.className = screen.className;
+    p.text.innerHTML = device.querySelector('.about-text').innerHTML;
+    p.links.forEach((a, n) => { a.className = links[n].className; });
+  });
+  const paint = (d) => {
+    root.dataset.shell = shellAt(d);
+    try { localStorage.setItem('shell', root.dataset.shell); } catch {}
+    dress();
+  };
+
+  let x = 0; // where the real console is, in px from the centre
+  let v = 0; // px per second
+  let goal = 0;
+  let step = 1; // distance between two consoles
+  let frame = 0;
+  const measure = () => { step = device.offsetWidth + Math.max(16, device.offsetWidth * .06); };
+  const place = (el, at) => {
+    const d = Math.abs(at / step);
+    el.style.transform = at ? `translate3d(${at}px,0,0)` : '';
+    el.style.opacity = d <= 1 ? 1 - .6 * d : Math.max(0, .4 * (2 - d));
+  };
+  const render = () => {
+    place(device, x);
+    peeks.forEach((p) => place(p.el, p.slot * step + x));
+  };
+  const moveTo = (to) => {
+    x = to;
+    while (x < -step / 2) { x += step; goal += step; paint(1); }
+    while (x > step / 2) { x -= step; goal -= step; paint(-1); }
+    render();
+  };
+  const halt = () => { cancelAnimationFrame(frame); frame = 0; };
+  const settle = () => {
+    halt();
+    let last = performance.now();
+    const tick = (now) => {
+      let dt = Math.min(.05, (now - last) / 1000);
+      last = now;
+      for (; dt > 0; dt -= .004) {
+        const h = Math.min(dt, .004);
+        v += (-170 * (x - goal) - 21 * v) * h;
+        x += v * h;
+      }
+      if (Math.abs(x - goal) < .4 && Math.abs(v) < 8) { v = 0; moveTo(goal); goal = 0; frame = 0; return; }
+      moveTo(x);
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+  };
+  const nextShell = (d) => {
+    if (reduced) { paint(d); return; }
+    measure();
+    mirror();
+    goal -= d * step;
+    settle();
+  };
+
+  let drag = null;
+  let draggedAt = 0;
+  stage.addEventListener('pointerdown', (e) => {
+    if (!e.isPrimary || e.button || document.body.classList.contains('warping')) return;
+    drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, last: e.clientX, t: e.timeStamp, on: false };
+  });
+  stage.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (!drag.on) {
+      const dx = Math.abs(e.clientX - drag.x0);
+      if (dx < 8 || dx < Math.abs(e.clientY - drag.y0) * 1.2) return;
+      drag.on = true;
+      drag.last = e.clientX;
+      drag.t = e.timeStamp;
+      drag.from = root.dataset.shell;
+      halt();
+      v = 0;
+      goal = 0;
+      measure();
+      mirror();
+      stage.setPointerCapture(e.pointerId);
+      stage.classList.add('dragging');
+      return;
+    }
+    const dt = Math.max(1, e.timeStamp - drag.t) / 1000;
+    const dx = e.clientX - drag.last;
+    v = v * .6 + (dx / dt) * .4;
+    drag.last = e.clientX;
+    drag.t = e.timeStamp;
+    moveTo(x + dx);
+  });
+  const release = (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const { on, t, from } = drag;
+    drag = null;
+    stage.classList.remove('dragging');
+    if (!on) return;
+    draggedAt = Date.now();
+    if (e.type === 'pointercancel' || e.timeStamp - t > 90) v = 0; // held still before letting go
+    goal = 0;
+    if (Math.abs(v) > 250) { if (x * v >= 0) goal = Math.sign(v) * step; }
+    else if (from === root.dataset.shell && Math.abs(x) > step * .22) goal = Math.sign(x) * step;
+    if (reduced) { moveTo(goal); goal = 0; v = 0; } else settle();
+  };
+  stage.addEventListener('pointerup', release);
+  stage.addEventListener('pointercancel', release);
+  stage.addEventListener('dragstart', (e) => e.preventDefault());
+  // A drag that ends on a button must not press it; a tap on a neighbour brings it in.
+  stage.addEventListener('click', (e) => {
+    if (Date.now() - draggedAt < 300) { e.preventDefault(); e.stopPropagation(); return; }
+    const p = peeks.find((q) => q.el.contains(e.target));
+    if (p) nextShell(p.slot);
   }, true);
+  new MutationObserver(mirror).observe(screen, { attributes: true, attributeFilter: ['class'] });
+  const rest = () => { halt(); x = v = goal = 0; measure(); render(); };
+  addEventListener('resize', rest);
+  dress();
+  rest();
 
   const select = (i) => {
     index = (i + links.length) % links.length;
@@ -64,11 +160,11 @@
   const aboutText = device.querySelector('.about-text');
   const pages = [...aboutText.children].map((el) => el.textContent);
   let page = 0;
-  const rest = document.createElement('span');
-  rest.className = 'untyped';
+  const untyped = document.createElement('span');
+  untyped.className = 'untyped';
   const showTyped = (n) => {
-    rest.textContent = pages[page].slice(n);
-    aboutText.replaceChildren(pages[page].slice(0, n), rest);
+    untyped.textContent = pages[page].slice(n);
+    aboutText.replaceChildren(pages[page].slice(0, n), untyped);
     screen.classList.toggle('typed', n >= pages[page].length);
   };
   const about = (instant = reduced, at = 0) => {
@@ -159,6 +255,7 @@
   // Warp: zoom into the screen, fade it dark, then open the page.
   const warp = (href) => {
     if (reduced || document.body.classList.contains('warping')) { location.href = href; return; }
+    rest();
     const r = screen.getBoundingClientRect();
     const d = device.getBoundingClientRect();
     const scale = Math.max(innerWidth / r.width, innerHeight / r.height) * 1.15;
