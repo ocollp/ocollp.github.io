@@ -48,12 +48,9 @@
     links.forEach((a, n) => a.classList.toggle('selected', n === index));
   };
 
-  // "Home" in the top menu only shows once the intro is over.
   const homeLink = document.querySelector('.home-link');
-  const introOver = (over) => { homeLink.hidden = !over; };
 
   const ready = () => {
-    introOver(true);
     clearTimeout(timer);
     screen.classList.remove('booting', 'about-on', 'typed');
     screen.classList.add('ready');
@@ -77,7 +74,6 @@
     page = at;
     screen.classList.remove('booting');
     screen.classList.add('about-on');
-    try { sessionStorage.setItem('intro', 'seen'); } catch {}
     if (instant) { showTyped(pages[page].length); return; }
     let n = 0;
     const step = () => {
@@ -101,22 +97,15 @@
 
   const boot = () => {
     clearTimeout(timer);
-    introOver(false);
     screen.classList.remove('ready', 'over', 'about-on', 'typed');
     screen.classList.add('booting');
     void screen.offsetWidth;
   };
 
-  // The console already on, with the bio waiting on screen.
-  const bio = () => {
-    screen.classList.remove('booting', 'ready', 'over', 'typed');
-    introOver(true);
-    about(true);
-  };
   homeLink.addEventListener('click', (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
-    bio();
+    boot();
   });
 
   const gameOver = () => {
@@ -211,13 +200,11 @@
     document.body.classList.remove('warping');
     screen.classList.remove('flood');
     device.getAnimations().forEach((a) => a.cancel());
+    boot();
   });
 
   select(0);
 
-  // The full intro plays once per visit. Coming back from another page, the
-  // console is already on and showing the bio. B, START or BACK replay it.
-  let seen = false;
-  try { seen = sessionStorage.getItem('intro') === 'seen'; } catch {}
-  if (seen) bio(); else boot();
+  // Every visit to Home starts with the greeting; A brings the text.
+  boot();
 })();
