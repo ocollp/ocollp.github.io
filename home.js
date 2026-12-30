@@ -7,7 +7,7 @@
   let index = 0;
   let timer;
 
-  // Console colour: the circles below or SELECT. theme.js restores it on load.
+  // Console colour: the dots and arrows below, or SELECT. theme.js restores it on load.
   const swatches = [...document.querySelectorAll('[data-shell-pick]')];
   const shells = swatches.map((b) => b.dataset.shellPick);
   const paint = (shell) => {
@@ -21,6 +21,8 @@
     const i = shells.indexOf(document.documentElement.dataset.shell);
     paint(shells[(i + step + shells.length) % shells.length]);
   };
+
+  document.querySelectorAll('[data-shell-step]').forEach((b) => b.addEventListener('click', () => nextShell(Number(b.dataset.shellStep))));
 
   // Touch: swipe the console left or right to change its colour.
   let from = null;
