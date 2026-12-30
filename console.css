@@ -1,0 +1,111 @@
+/* Home is white, like the photo's own background: the see-through shell was
+   shot on white and looks cut out on anything else. */
+:root{color-scheme:light;--ink:#17131f}
+body{background:#fff}
+.nav .brand,.nav .links a{color:var(--tint-ink)}
+main.home{padding-top:0}
+
+/* Game Girl: a real console photo with a working screen and buttons on top.
+   Positions are measured on the 1440 x 2436 photo, so 1cqw = 14.4 photo px. */
+.handheld{container-type:inline-size;position:relative;width:min(390px,100%);aspect-ratio:1440/2436;-webkit-user-select:none;user-select:none}
+.shell{position:absolute;inset:0;width:100%;height:100%;filter:hue-rotate(var(--hue,0deg)) saturate(var(--sat,1)) drop-shadow(0 14px 16px rgba(45,30,75,.3));transition:filter .3s;pointer-events:none}
+[data-shell=pink]{--hue:62deg;--sat:1.35}
+[data-shell=orange]{--hue:98deg;--sat:1.7}
+[data-shell=green]{--hue:-150deg;--sat:1.25}
+[data-shell=teal]{--hue:-90deg;--sat:1.3}
+[data-shell=blue]{--hue:-48deg;--sat:1.35}
+
+@media(min-width:601px){.handheld{width:clamp(300px,calc((100svh - 238px)*.591),390px)}}
+
+/* Colour picker */
+.palette{display:flex;gap:4px;margin-top:22px}
+.palette button{width:40px;height:40px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.palette button::before{content:"";width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.75),transparent 42%),var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);transition:transform .15s,box-shadow .15s}
+.palette button:hover::before{transform:scale(1.15)}
+.palette button[aria-pressed=true]::before{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--c)}
+.palette button:focus-visible{outline:2px solid var(--tint-ink);outline-offset:-2px;border-radius:50%}
+
+/* Buttons: invisible over the photographed ones, they only darken when pressed */
+.handheld button{position:absolute;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.handheld button:focus-visible{outline:2px solid var(--tint-ink);outline-offset:1px;border-radius:1cqw}
+.dpad{position:absolute;left:10cqw;top:100.7cqw;width:23.4cqw;height:24cqw}
+.dpad button{width:7.8cqw;height:8cqw;border-radius:.8cqw}
+.dpad .up{left:7.8cqw;top:0}
+.dpad .down{left:7.8cqw;bottom:0}
+.dpad .left{left:0;top:8cqw}
+.dpad .right{right:0;top:8cqw}
+.ab{width:15cqw;height:15cqw;border-radius:50%}
+.ab.a{left:77.1cqw;top:102.1cqw}
+.ab.b{left:59.4cqw;top:107.9cqw}
+.pill{top:135.4cqw;width:13.6cqw;height:9.4cqw}
+.pill.select{left:36.2cqw}
+.pill.start{left:50.6cqw}
+.ab::before,.pill::before{content:"";position:absolute;transition:background .08s,box-shadow .08s}
+.ab::before{inset:1.9cqw;border-radius:50%}
+.pill::before{left:2.4cqw;right:2.4cqw;top:3cqw;height:3.6cqw;border-radius:50%}
+.dpad button,.ab::before,.pill::before{transition:background .08s,box-shadow .08s}
+@media(hover:hover){.dpad button:hover,.ab:hover::before,.pill:hover::before{background:rgba(255,255,255,.1)}}
+.handheld .dpad button:active,.ab:active::before,.pill:active::before{background:rgba(0,0,0,.45);box-shadow:inset 0 .5cqw .8cqw rgba(0,0,0,.7)}
+
+/* Power: the lamp on the glass and the switch on the right side both work */
+.power.led{left:7.4cqw;top:29cqw;width:13cqw;height:10.4cqw}
+.power.led::before{content:"";position:absolute;left:1.7cqw;top:2.5cqw;width:2.4cqw;height:2.4cqw;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ffb3ba,#ff2b46 45%,#c20f28);box-shadow:0 0 1.4cqw #ff2b46,0 0 4cqw rgba(255,43,70,.55);transition:opacity .2s}
+.handheld:has(.screen.over) .power.led::before{opacity:0}
+.power.side{right:0;top:33cqw;width:7cqw;height:31cqw}
+
+/* Glass */
+.glass{position:absolute;left:7cqw;top:9.2cqw;width:86cqw;height:76cqw;pointer-events:none}
+.glass::after{content:"";position:absolute;inset:0 0 auto;height:71cqw;border-radius:2cqw;background:linear-gradient(118deg,rgba(255,255,255,.1) 0 22%,rgba(255,255,255,.02) 38%,transparent 38.2%);pointer-events:none}
+.wordmark{position:absolute;left:50%;top:63cqw;width:33.4cqw;height:auto;transform:translateX(-50%)}
+
+/* Screen. Inside it, 1cqw = 1% of the screen width. */
+.screen{--lcd0:#ece7cf;--lcd1:#9da3bd;--lcd3:#151724;--yellow:#ffd23f;container-type:size;position:absolute;left:14.45cqw;top:7.95cqw;width:57cqw;height:51cqw;overflow:hidden;border-radius:.4cqw;background:radial-gradient(120% 90% at 50% 40%,#1d2033,#121420);font-family:var(--pixel);color:var(--lcd0);-webkit-font-smoothing:none;pointer-events:auto}
+.screen::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px);box-shadow:inset 0 0 5cqw rgba(0,0,0,.55)}
+.screen p{margin:0}
+
+/* 1. Photo and greeting */
+.boot-photo{position:absolute;left:50%;top:5.5cqw;width:57cqw;height:auto;aspect-ratio:128/112;transform:translateX(-50%);image-rendering:pixelated;opacity:0}
+.boot{position:absolute;left:50%;top:61.5cqw;width:max-content;transform:translateX(-50%);font-size:6.4cqw;line-height:1.3;color:var(--yellow);text-shadow:.6cqw .6cqw 0 #6b4e00;opacity:0}
+.boot-press{position:absolute;inset:auto 0 6.5cqw;text-align:center;font-size:4.2cqw;line-height:1;opacity:0}
+.screen.booting,.screen.about-on{cursor:pointer}
+.screen.booting .boot-photo{animation:photo-in .9s steps(8) both}
+.screen.booting .boot{animation:type-in .9s steps(8) 1.1s both}
+.screen.booting .boot-press{animation:press-blink 1s 2.4s steps(1) infinite}
+@keyframes photo-in{from{opacity:1;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(0)}}
+@keyframes type-in{from{opacity:1;clip-path:inset(-1cqw 100% -1cqw 0)}to{opacity:1;clip-path:inset(-1cqw)}}
+@keyframes press-blink{0%{opacity:1}50%{opacity:0}}
+
+/* 2. About text: RPG-style box under the photo */
+.screen.about-on .boot-photo{opacity:1}
+.about{position:absolute;inset:auto 3.6cqw 3.6cqw;z-index:2;height:26.5cqw;display:none;padding:4cqw 3.4cqw 0;background:#0f0c14;box-shadow:inset 0 0 0 .6cqw #0f0c14,inset 0 0 0 1.4cqw var(--pink),0 -1.2cqw 0 #f6f3ee,0 1.2cqw 0 #f6f3ee,-1.2cqw 0 0 #f6f3ee,1.2cqw 0 0 #f6f3ee}
+.screen.about-on .about{display:block}
+.about-text{font-size:4.5cqw;line-height:1.4}
+.untyped{visibility:hidden}
+.about-next{position:absolute;right:3cqw;bottom:2.4cqw;font-size:3.4cqw;line-height:1;color:var(--pink);visibility:hidden}
+.screen.typed .about-next{visibility:visible;animation:press-blink 1s steps(1) infinite}
+
+/* 3. Menu */
+.menu-screen{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;visibility:hidden}
+.screen.ready .menu-screen{visibility:visible}
+.game-menu{display:flex;flex-direction:column;gap:4.4cqw;width:max-content;margin:0 auto 5cqw;padding:0;list-style:none}
+.game-menu a{position:relative;display:block;padding:0 7.6cqw;font-size:5.8cqw;line-height:1.4;color:var(--lcd0);text-decoration:none}
+.game-menu a.selected{color:var(--yellow);outline:0}
+.game-menu a.selected::before{content:"▶";position:absolute;left:0;top:.6cqw;font-size:4.4cqw}
+.menu-screen .press{position:absolute;inset:auto 0 5cqw;text-align:center;font-size:3.8cqw;line-height:1;color:var(--lcd1);animation:press-blink 1.2s steps(1) infinite}
+
+/* Power off */
+.game-over{position:absolute;inset:0;z-index:4;display:none;flex-direction:column;align-items:center;justify-content:center;gap:9cqw;background:var(--lcd3);text-align:center}
+.game-over p{font-size:11cqw;line-height:1.3;color:#ff5d8f;text-shadow:.8cqw .8cqw 0 #5a1830}
+.game-over span{font-size:4.2cqw;animation:press-blink 1s steps(1) infinite}
+.screen.over .game-over{display:flex;animation:over-in .6s steps(6) both}
+@keyframes over-in{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+
+/* Zoom into the screen when opening Blog or Projects */
+body.warping .handheld{will-change:transform;z-index:10}
+.screen.flood::before{content:"";position:absolute;inset:0;z-index:6;background:var(--lcd3);animation:flood .45s cubic-bezier(.2,.7,.3,1) both}
+@keyframes flood{from{opacity:0;clip-path:circle(10%)}to{opacity:1;clip-path:circle(75%)}}
+
+@media(prefers-reduced-motion:reduce){
+  .handheld *,.handheld *::before{animation:none!important;transition:none!important}
+  .screen.booting :is(.boot-photo,.boot,.boot-press){opacity:1}
+}

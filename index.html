@@ -1,17 +1,23 @@
 <!doctype html>
 <html lang="es">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Olga Coll</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"><link rel="stylesheet" href="/style.css"><link rel="icon" href="/favicon-avatar.png" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Olga Coll</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"><script src="/theme.js"></script><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/console.css"><link rel="icon" href="/favicon-avatar.png" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head>
 <body>
 <header><nav class="nav" aria-label="Principal"><a class="brand" href="/" aria-current="page">Olga Coll</a><div class="links"><a href="/blog/">Blog</a><a href="/projects/">Projects</a><a href="https://github.com/ocollp" target="_blank" rel="noopener">GitHub</a></div></nav></header>
 <main class="home">
-<div class="handheld" data-shell="pink">
-    <button class="power" type="button" aria-label="Power"></button>
-  <div class="bezel">
-    <span class="led" aria-hidden="true"></span><span class="led-label" aria-hidden="true">POWER</span>
+<div class="handheld">
+  <!-- Photo: Evan-Amos, CC0, commons.wikimedia.org/wiki/File:Game-Boy-Color-Purple.png (logos removed) -->
+  <img class="shell" src="/assets/game-girl.webp" alt="" width="1170" height="1979" fetchpriority="high">
+  <button class="power led" type="button" aria-label="Power"></button>
+  <button class="power side" type="button" aria-label="Power" tabindex="-1" aria-hidden="true"></button>
+  <div class="glass">
     <div class="screen" aria-live="polite">
       <img class="boot-photo" src="/assets/olga-gbcam.png" alt="" aria-hidden="true">
       <div class="boot" aria-hidden="true">hola món</div>
       <p class="boot-press" aria-hidden="true">PRESS A</p>
+      <div class="about" aria-hidden="true">
+        <p class="about-text" lang="en"><span>Born in Menorca, based in Barcelona.</span><span>I studied software development,</span><span>somehow ended up writing prompts,</span><span>and am still figuring out what I'm doing in tech.</span></p>
+        <span class="about-next">▼</span>
+      </div>
       <div class="menu-screen">
         <nav aria-label="Menú de la consola"><ul class="game-menu">
           <li><a href="/blog/">BLOG</a></li>
@@ -23,23 +29,28 @@
       </div>
       <div class="game-over" aria-hidden="true"><p>GAME<br>OVER</p><span>PRESS START</span></div>
     </div>
-    <p class="bezel-label" aria-hidden="true">GAME <span>G</span><span>I</span><span>R</span><span>L</span></p>
+    <img class="wordmark" src="/assets/game-girl-logo.webp" alt="Game Girl" width="960" height="200">
   </div>
-  <div class="dpad" aria-label="Creueta">
+  <div class="dpad" aria-label="Creueta" role="group">
     <button type="button" class="up" data-key="up" aria-label="Amunt"></button>
     <button type="button" class="down" data-key="down" aria-label="Avall"></button>
     <button type="button" class="left" data-key="left" aria-label="Esquerra"></button>
     <button type="button" class="right" data-key="right" aria-label="Dreta"></button>
-    <span class="dpad-center" aria-hidden="true"></span>
   </div>
-  <button type="button" class="ab b" data-key="b" aria-label="Botó B: tornar a encendre">B</button>
-  <button type="button" class="ab a" data-key="a" aria-label="Botó A: obrir l'opció seleccionada">A</button>
-  <button type="button" class="pill select" data-key="select" aria-label="Select: canviar el color de la consola"><span>SELECT</span></button>
-  <button type="button" class="pill start" data-key="start" aria-label="Start: tornar a encendre"><span>START</span></button>
-  <span class="speaker" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+  <button type="button" class="ab b" data-key="b" aria-label="Botó B: tornar a encendre"></button>
+  <button type="button" class="ab a" data-key="a" aria-label="Botó A: obrir l'opció seleccionada"></button>
+  <button type="button" class="pill select" data-key="select" aria-label="Select: canviar el color de la consola"></button>
+  <button type="button" class="pill start" data-key="start" aria-label="Start: tornar a encendre"></button>
 </div>
-<p class="intro dialog"><span lang="en">Born in Menorca, based in Barcelona. I studied software development, somehow ended up writing prompts, and am still figuring out what I'm doing in tech.</span><span class="dialog-next" aria-hidden="true">▼</span></p>
+<div class="palette" role="group" aria-label="Color de la consola">
+  <button type="button" data-shell-pick="purple" style="--c:#9a6bd0" aria-label="Lila" title="Lila"></button>
+  <button type="button" data-shell-pick="pink" style="--c:#ec7fa6" aria-label="Rosa" title="Rosa"></button>
+  <button type="button" data-shell-pick="orange" style="--c:#ee8a5c" aria-label="Taronja" title="Taronja"></button>
+  <button type="button" data-shell-pick="green" style="--c:#5fbf74" aria-label="Verd" title="Verd"></button>
+  <button type="button" data-shell-pick="teal" style="--c:#3fb3b5" aria-label="Turquesa" title="Turquesa"></button>
+  <button type="button" data-shell-pick="blue" style="--c:#6c8fe6" aria-label="Blau" title="Blau"></button>
+</div>
+<p class="sr-only" lang="en">Born in Menorca, based in Barcelona. I studied software development, somehow ended up writing prompts, and am still figuring out what I'm doing in tech.</p>
 </main>
-<footer><span>Olga Coll</span></footer>
 <script src="/home.js"></script>
 </body></html>
