@@ -148,7 +148,6 @@ html.warp-in body::after{background:#120e16}
 .projects-end h2{font-size:13px;line-height:1.8;font-weight:400;margin:0;max-width:300px;color:var(--muted)}
 .projects-end{margin:8px 0 0}
 main:has(.projects-end){padding-bottom:16px}
-body:has(.projects-end) footer{margin-top:0}
 main:has(.projects-end) ul > li:last-child{padding-bottom:4px}
 .projects-end{margin-top:0}
 main:has(.projects-end){padding-bottom:32px}
@@ -222,3 +221,5 @@ html{background:#120e16}
   .nav .links,.nav .links:has(.color-toggle:not([hidden])){gap:8px}
   .nav .links a{padding:5px 5px 4px;font-size:8px}
 }
+/* The dotted background reaches the bottom on short pages too */
+body{min-height:100vh;min-height:100dvh}
