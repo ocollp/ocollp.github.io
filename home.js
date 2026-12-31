@@ -46,6 +46,7 @@
     const d = Math.abs(at / step);
     el.style.transform = at ? `translate3d(${at}px,0,0)` : '';
     el.style.opacity = d <= 1 ? 1 - .6 * d : Math.max(0, .4 * (2 - d));
+    el.style.setProperty('--on', Math.max(0, Math.min(1, (.6 - d) / .45)).toFixed(3)); // lights up as it reaches the centre
   };
   const render = () => {
     place(device, x);

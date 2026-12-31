@@ -61,7 +61,7 @@ body.warping .peek{opacity:0!important;transition:opacity .2s}
 
 /* Power: the lamp on the glass and the switch on the right side both work */
 .power.led{left:7.4cqw;top:29cqw;width:13cqw;height:10.4cqw}
-.power.led::before{content:"";position:absolute;left:1.7cqw;top:2.5cqw;width:2.4cqw;height:2.4cqw;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ffb3ba,#ff2b46 45%,#c20f28);box-shadow:0 0 1.4cqw #ff2b46,0 0 4cqw rgba(255,43,70,.55);transition:opacity .2s}
+.power.led::before{content:"";position:absolute;left:1.7cqw;top:2.5cqw;width:2.4cqw;height:2.4cqw;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ffb3ba,#ff2b46 45%,#c20f28);box-shadow:0 0 1.4cqw #ff2b46,0 0 4cqw rgba(255,43,70,.55);opacity:var(--on,1);transition:opacity .2s}
 .handheld:has(.screen.over) .power.led::before{opacity:0}
 .power.side{right:0;top:33cqw;width:7cqw;height:31cqw}
 
@@ -72,7 +72,7 @@ body.warping .peek{opacity:0!important;transition:opacity .2s}
 
 /* Screen. Inside it, 1cqw = 1% of the screen width. */
 .screen{--lcd0:#ece7cf;--lcd1:#9da3bd;--lcd3:#151724;--yellow:var(--tint);container-type:size;position:absolute;left:14.45cqw;top:7.95cqw;width:57cqw;height:51cqw;overflow:hidden;border-radius:.4cqw;background:radial-gradient(120% 90% at 50% 40%,#1d2033,#121420);font-family:var(--pixel);color:var(--lcd0);-webkit-font-smoothing:none;pointer-events:auto}
-.screen::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px);box-shadow:inset 0 0 5cqw rgba(0,0,0,.55)}
+.screen::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px),rgba(17,18,22,calc(1 - var(--on,1)));box-shadow:inset 0 0 5cqw rgba(0,0,0,.55)}
 .screen p{margin:0}
 
 /* 1. Photo and greeting */
