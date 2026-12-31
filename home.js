@@ -219,18 +219,17 @@
   }));
 
   const press = (key) => {
-    if (key === 'select') {
-      nextShell(1);
-      return;
-    }
+    // Left and right move the consoles, whatever is on screen; up and down are for the menu.
+    if (key === 'select' || key === 'right') { nextShell(1); return; }
+    if (key === 'left') { nextShell(-1); return; }
     if (screen.classList.contains('over')) { if (key === 'start' || key === 'a') boot(); return; }
     if (!screen.classList.contains('ready')) {
       if (key === 'a') advance();
       else if (key === 'b' || key === 'start') boot();
       return;
     }
-    if (key === 'up' || key === 'left') select(index - 1);
-    else if (key === 'down' || key === 'right') select(index + 1);
+    if (key === 'up') select(index - 1);
+    else if (key === 'down') select(index + 1);
     else if (key === 'a') links[index].click();
     else if (key === 'b' || key === 'start') boot();
   };
@@ -247,7 +246,8 @@
   const keys = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', z: 'b', x: 'a', Enter: 'a' };
   document.addEventListener('keydown', (e) => {
     const key = keys[e.key];
-    if (!key || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (!key || e.metaKey || e.ctrlKey || e.altKey || document.body.classList.contains('warping')) return;
+    if (e.repeat && (key === 'left' || key === 'right')) return; // one console per press
     const tag = document.activeElement?.tagName;
     if (key === 'a' && e.key === 'Enter' && (tag === 'A' || tag === 'BUTTON')) return;
     if (key === 'up' || key === 'down') e.preventDefault();
