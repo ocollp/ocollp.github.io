@@ -265,7 +265,8 @@ body{min-height:100vh;min-height:100dvh}
 /* Blog list: a small cover next to each post, the whole row is the link */
 .post-list li{position:relative;display:grid;grid-template-columns:96px 1fr;gap:24px;align-items:center}
 .post-list a::after{content:"";position:absolute;inset:0}
-.thumb{display:block;width:96px;height:96px;image-rendering:pixelated;box-shadow:0 -3px 0 var(--line),0 3px 0 var(--line),-3px 0 0 var(--line),3px 0 0 var(--line)}
-.thumb.in-color{image-rendering:auto}
-.post-list li:hover .thumb{box-shadow:0 -3px 0 var(--tint),0 3px 0 var(--tint),-3px 0 0 var(--tint),3px 0 0 var(--tint)}
+/* The frame sits around the image, so the console tint (.tinted) does not recolour it */
+.thumb-frame{display:block;width:96px;height:96px;box-shadow:0 -3px 0 var(--line),0 3px 0 var(--line),-3px 0 0 var(--line),3px 0 0 var(--line)}
+.thumb{display:block;width:96px;height:96px}
+.post-list li:hover .thumb-frame{box-shadow:0 -3px 0 var(--tint),0 3px 0 var(--tint),-3px 0 0 var(--tint),3px 0 0 var(--tint)}
 @media(max-width:600px){.post-list li{gap:18px}}
