@@ -238,3 +238,5 @@ body{min-height:100vh;min-height:100dvh}
 .project-list h2>*{flex:none}
 .project-list h2>a{flex:0 1 auto;min-width:0}
 .project-list h2 .language{margin-left:0}
+/* Wide screens: name and menu go out to the sides */
+@media(min-width:900px){.nav{max-width:none;padding-left:48px;padding-right:48px}}

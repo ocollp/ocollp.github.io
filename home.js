@@ -40,7 +40,8 @@
   let goal = 0;
   let step = 1; // distance between two consoles
   let frame = 0;
-  const measure = () => { step = device.offsetWidth + Math.max(16, device.offsetWidth * .06); };
+  // On wide screens the neighbours sit on the edges, half out of view.
+  const measure = () => { step = Math.max(device.offsetWidth + Math.max(16, device.offsetWidth * .06), stage.clientWidth / 2); };
   const place = (el, at) => {
     const d = Math.abs(at / step);
     el.style.transform = at ? `translate3d(${at}px,0,0)` : '';
@@ -123,7 +124,7 @@
     if (e.type === 'pointercancel' || e.timeStamp - t > 90) v = 0; // held still before letting go
     goal = 0;
     if (Math.abs(v) > 250) { if (x * v >= 0) goal = Math.sign(v) * step; }
-    else if (from === root.dataset.shell && Math.abs(x) > step * .22) goal = Math.sign(x) * step;
+    else if (from === root.dataset.shell && Math.abs(x) > device.offsetWidth * .23) goal = Math.sign(x) * step;
     if (reduced) { moveTo(goal); goal = 0; v = 0; } else settle();
   };
   stage.addEventListener('pointerup', release);
