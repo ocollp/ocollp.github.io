@@ -1,12 +1,12 @@
 // Star in the corner: switches the photos between the retro version and the
-// original colours. The choice is remembered for the next page. Projects starts in
-// colour, so the screenshots can be read, and remembers its own choice.
+// original colours. The choice is remembered and shared by every page. Until there is
+// one, Projects starts in colour, so the screenshots can be read.
 (() => {
   const imgs = [...document.querySelectorAll('.post-cover img, .thumb, .tinted')];
   const toggle = document.querySelector('.color-toggle');
   if (!imgs.length || !toggle) return;
   const startsInColor = toggle.dataset.start === 'color';
-  const key = startsInColor ? 'photos-projects' : 'photos';
+  const key = 'photos';
   const retro = imgs.map((img) => img.dataset.retro || img.getAttribute('src'));
   const color = imgs.map((img, i) => (img.dataset.retro ? img.getAttribute('src') : retro[i].replace(/\.png$/, '-color.jpg')));
 
@@ -20,9 +20,13 @@
     toggle.title = on ? 'Retro photos' : 'Photos in colour';
   };
 
-  let on = startsInColor;
-  try { on = (localStorage.getItem(key) || (on ? 'color' : 'retro')) === 'color'; } catch {}
+  const saved = () => {
+    try { return (localStorage.getItem(key) || (startsInColor ? 'color' : 'retro')) === 'color'; } catch { return startsInColor; }
+  };
+  let on = saved();
   show(on);
+  // Back button: the page may return exactly as it was left, before a change on another page.
+  addEventListener('pageshow', (e) => { if (e.persisted) { on = saved(); show(on); } });
   toggle.hidden = false;
   toggle.addEventListener('pointerenter', () => { (on ? retro : color).forEach((src) => { new Image().src = src; }); }, { once: true });
   toggle.addEventListener('click', () => {
