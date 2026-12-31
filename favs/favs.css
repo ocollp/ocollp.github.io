@@ -1,0 +1,29 @@
+/* What I liked the most, year by year */
+main{padding-bottom:64px}
+h1{margin-bottom:36px}
+.year{margin:0 0 30px;font:400 13px/1.6 var(--pixel);color:var(--tint)}
+.tops+.year{margin-top:72px}
+.tops{display:grid;gap:44px}
+.top h3{margin:0;font:400 10px/1.6 var(--pixel);color:var(--ink)}
+.covers{list-style:none;padding:0;display:grid;grid-template-columns:repeat(6,96px);justify-content:space-between;gap:32px 12px;margin:22px 0 0}
+.covers img{display:block;width:96px;height:auto}
+.covers li{display:grid;grid-template-rows:subgrid;grid-row:span 2;row-gap:12px}
+.covers li>img{align-self:end}
+.covers b{display:block;font-weight:400;font-size:12px;line-height:1.5;color:var(--ink)}
+.covers p{margin:0;font-size:11px;line-height:1.55;color:var(--muted)}
+/* Books open Goodreads and restaurants Google Maps: the whole card is the link */
+.covers li:has(a){position:relative}
+.covers a{text-decoration-color:var(--tint)}
+.covers a::after{content:"";position:absolute;inset:0}
+.covers a:hover{color:var(--tint)}
+@media(max-width:760px){.covers{grid-template-columns:repeat(3,96px)}}
+@media(max-width:345px){.covers{grid-template-columns:repeat(2,96px);justify-content:start;column-gap:40px}}
+/* Wide screens: two short shelves share a row of six */
+@media(min-width:761px){
+  .tops{grid-template-columns:repeat(6,96px);column-gap:calc((100% - 576px)/5)}
+  .top{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-content:start}
+  .top.two{grid-column:span 2}
+  .top.four{grid-column:span 4}
+  .top>*{grid-column:1/-1}
+  .covers{grid-template-columns:subgrid;column-gap:normal}
+}
