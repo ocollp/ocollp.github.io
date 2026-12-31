@@ -26,8 +26,8 @@ body.warping .peek{opacity:0!important;transition:opacity .2s}
 /* Phone upright: a fixed gap under the menu, any spare height goes below */
 @media(max-width:600px) and (orientation:portrait){
   main.home{justify-content:flex-start}
-  .handheld{margin-top:12px}
-  .peek{margin:12px auto auto}
+  .handheld{margin-top:28px}
+  .peek{margin:28px auto auto}
 }
 
 /* Phone on its side: tighter menu so the console gets the height */
