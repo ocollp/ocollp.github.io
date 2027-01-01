@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>“Que no es respiri misèria” workshop · Olga Coll</title><meta property="og:type" content="article"><meta property="og:site_name" content="Olga Coll"><meta property="og:title" content="“Que no es respiri misèria” workshop · Olga Coll"><meta property="og:description" content="No ens farem riques: parlem d’estalvi i inversió per viure més tranquil·les"><meta property="og:url" content="https://ocollp.github.io/blog/que-no-es-respiri-miseria"><meta property="og:image" content="https://ocollp.github.io/assets/share.jpg?v=5"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Olga Coll, next to a see-through purple Game Girl console"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="No ens farem riques: parlem d’estalvi i inversió per viure més tranquil·les"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"><script src="/theme.js?v=231a1a94"></script><link rel="stylesheet" href="/style.css?v=db8a0d8b"><link rel="icon" href="/favicon-32.png?v=3" type="image/png" sizes="32x32"><link rel="icon" href="/favicon.png?v=3" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3"><script>try{if(sessionStorage.getItem("warp")){sessionStorage.removeItem("warp");document.documentElement.classList.add("warp-in");setTimeout(function(){document.documentElement.classList.remove("warp-in")},1500)}}catch(e){}</script><style>
+.disclaimer{margin:32px 0;padding:20px 24px;text-align:center;box-shadow:0 -3px 0 var(--tint),0 3px 0 var(--tint),-3px 0 0 var(--tint),3px 0 0 var(--tint)}
+.disclaimer strong{display:block;font:400 13px/1.7 var(--pixel);color:var(--tint)}
+.disclaimer p{margin:10px 0 0}
+/* Little plant: it is watered and grows each time it comes into view */
+.happy-plant{width:140px;margin:-8px auto 28px}
+.euros text{font:400 15px var(--pixel);fill:#ffd35c;transform-box:fill-box;transform-origin:center}
+.happy-plant svg{display:block;width:100%;height:auto;overflow:visible}
+.happy-plant .plant-frown{display:none}
+/* Retro photos: the same animation in pixels, 60 frames side by side, in the console colour */
+.pixel-plant{display:none;width:140px;height:152px;background:url(/assets/blog/planteta.png?v=d43b4340) -8260px 0/8400px 152px no-repeat;image-rendering:pixelated}
+.happy-plant.retro svg{display:none}
+.happy-plant.retro .pixel-plant{display:block}
+[data-shell=purple] .pixel-plant{filter:url(#retro-purple)}
+[data-shell=pink] .pixel-plant{filter:url(#retro-pink)}
+[data-shell=orange] .pixel-plant{filter:url(#retro-orange)}
+[data-shell=green] .pixel-plant{filter:url(#retro-green)}
+[data-shell=teal] .pixel-plant{filter:url(#retro-teal)}
+[data-shell=blue] .pixel-plant{filter:url(#retro-blue)}
+.sprout{transform-origin:60px 84px}
+.leaf-a{transform-origin:59px 61px}
+.leaf-b{transform-origin:61px 48px}
+.can{transform-origin:127px -18px;opacity:0}
+.drops path{opacity:0}
+@media(prefers-reduced-motion:no-preference){
+  .happy-plant.ready .sprout{transform:scale(.3)}
+  .happy-plant.ready .euros text{opacity:0}
+  .happy-plant.ready .pixel-plant{background-position-x:0}
+  .happy-plant.grow .pixel-plant{animation:frames 7.4s steps(59) both}
+  .happy-plant.ready .leaf-a,.happy-plant.ready .leaf-b{transform:scale(.35)}
+  .happy-plant.grow .sprout{animation:sprout 5s ease-in-out 1s both}
+  .happy-plant.grow .leaf-a{animation:leaf 3s ease-out 2s both}
+  .happy-plant.grow .leaf-b{animation:leaf 3s ease-out 3s both}
+  .happy-plant.grow .euros text{animation:euro .6s ease-out 6.1s both}
+  .happy-plant.grow .euros text:nth-child(2){animation-delay:6.35s}
+  .happy-plant.grow .euros text:nth-child(3){animation-delay:6.6s}
+  .happy-plant.grow .can{animation:can 6.4s ease-in-out both}
+  .happy-plant.grow .drops path{animation:drop .8s linear 1s 5 both}
+  .happy-plant.grow .drops path:nth-child(2){animation-delay:1.25s}
+  .happy-plant.grow .drops path:nth-child(3){animation-delay:1.5s}
+}
+@keyframes sprout{from{transform:scale(.3)}92%{transform:scale(1.06)}to{transform:none}}
+@keyframes leaf{from{transform:scale(.35)}85%{transform:scale(1.08)}to{transform:none}}
+@keyframes can{0%{opacity:0;transform:translate(24px,-8px)}10%{opacity:1;transform:none}16%,80%{opacity:1;transform:rotate(-24deg)}90%{opacity:1;transform:none}100%{opacity:0;transform:translate(24px,-8px)}}
+@keyframes drop{0%{opacity:0;transform:none}15%,80%{opacity:1}100%{opacity:0;transform:translateY(72px)}}
+@keyframes frames{from{background-position-x:0}to{background-position-x:-8260px}}
+@keyframes euro{0%{opacity:0;transform:translateY(18px) scale(.3)}70%{opacity:1;transform:translateY(-4px) scale(1.15)}100%{opacity:1;transform:none}}
+</style></head><body>
+<header><nav class="nav" aria-label="Main"><a class="brand" href="/">Olga Coll</a><div class="links"><a href="/">Home</a><a href="/projects/">Projects</a><a href="/favs/">Favs</a><a href="/blog/" aria-current="page">Blog</a></div></nav></header>
+<main><svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<filter id="retro-purple" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="discrete" tableValues="0.082 0.245 0.460 0.788 0.945"/><feFuncG type="discrete" tableValues="0.090 0.155 0.273 0.643 0.925"/><feFuncB type="discrete" tableValues="0.141 0.345 0.667 0.949 0.847"/></feComponentTransfer></filter>
+<filter id="retro-pink" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="discrete" tableValues="0.082 0.345 0.667 1.000 0.945"/><feFuncG type="discrete" tableValues="0.090 0.155 0.273 0.612 0.925"/><feFuncB type="discrete" tableValues="0.141 0.232 0.432 0.769 0.847"/></feComponentTransfer></filter>
+<filter id="retro-orange" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="discrete" tableValues="0.082 0.345 0.667 1.000 0.945"/><feFuncG type="discrete" tableValues="0.090 0.215 0.398 0.671 0.925"/><feFuncB type="discrete" tableValues="0.141 0.155 0.273 0.518 0.847"/></feComponentTransfer></filter>
+<filter id="retro-green" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="discrete" tableValues="0.082 0.155 0.273 0.561 0.945"/><feFuncG type="discrete" tableValues="0.090 0.345 0.667 0.847 0.925"/><feFuncB type="discrete" tableValues="0.141 0.184 0.332 0.604 0.847"/></feComponentTransfer></filter>
+<filter id="retro-teal" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="discrete" tableValues="0.082 0.155 0.273 0.455 0.945"/><feFuncG type="discrete" tableValues="0.090 0.345 0.667 0.827 0.925"/><feFuncB type="discrete" tableValues="0.141 0.345 0.667 0.827 0.847"/></feComponentTransfer></filter>
+<filter id="retro-blue" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="discrete" tableValues="0.082 0.155 0.273 0.616 0.945"/><feFuncG type="discrete" tableValues="0.090 0.207 0.381 0.722 0.925"/><feFuncB type="discrete" tableValues="0.141 0.345 0.667 1.000 0.847"/></feComponentTransfer></filter>
+</svg><a class="back" href="/blog/">← Back to blog</a>
+<article lang="ca">
+<time class="meta" datetime="2026-04-06">6 d’abril de 2026</time>
+<h1>“Que no es respiri misèria” workshop</h1>
+<figure class="post-cover"><img class="tinted" src="/assets/blog/que-no-es-respiri-miseria.png" alt="Portada de la presentació: “Que no se respire miseria” workshop, amb una foto de la Rosalía amb ungles plenes de joies" width="512" height="288"></figure>
+<p>Així vaig batejar la xerrada que vaig fer fa uns mesos a unes amigues. Volien començar a invertir i vam acabar parlant d’estalvi i, sobretot, de com organitzar-nos una mica millor.</p>
+<aside class="disclaimer"><strong>⚠️ Disclaimer</strong><p>No ens farem riques.</p></aside>
+<p>El nom del taller? Una frase totalment robada al meu sogre, després de demanar tot allò que ens venia de gust al <a href="https://www.google.com/maps/search/?api=1&amp;query=Nomo+Girona" target="_blank" rel="noopener">Nomo de Girona</a>.</p>
+<p>Sempre he estat molt precavuda i estalviadora. Beneït el dia que vaig descobrir que els diners, a més de guardar-los, també podia fer-los créixer!</p>
+<div class="happy-plant" role="img" aria-label="Una planteta contenta que creix mentre la reguen i acaba donant euros"><svg viewBox="0 -34 160 174" aria-hidden="true" focusable="false"><ellipse cx="60" cy="130" rx="33" ry="5" fill="currentColor" opacity=".12"/><g class="sprout" stroke="#344a32" stroke-width="3" stroke-linejoin="round"><path d="M60 84V42" fill="none" stroke="#83a56c"/><path class="leaf-a" d="M59 61C34 64 19 46 23 28C46 27 62 39 59 61Z" fill="#99bd7f"/><path class="leaf-b" d="M61 48C59 25 76 13 96 18C96 39 81 51 61 48Z" fill="#b3ce94"/></g><g stroke="#684c3b" stroke-width="3" stroke-linejoin="round"><path d="M34 84L40 119Q60 132 80 119L86 84Z" fill="#c98d69"/><rect x="29" y="76" width="62" height="13" rx="4" fill="#dda77e"/><path d="M36 103Q22 105 24 97M84 103Q98 105 97 96" fill="none" stroke-linecap="round"/><path d="M47 124L43 130M73 124L77 130" stroke-linecap="round"/></g><g fill="#3c332c" class="plant-eyes"><ellipse cx="49" cy="101" rx="2.6" ry="3.5"/><ellipse cx="71" cy="101" rx="2.6" ry="3.5"/></g><path class="plant-smile" d="M55 109Q60 114 65 109" fill="none" stroke="#3c332c" stroke-width="2" stroke-linecap="round"/><ellipse cx="43" cy="108" rx="5" ry="2.5" fill="#eab29b"/><ellipse cx="77" cy="108" rx="5" ry="2.5" fill="#eab29b"/><g transform="translate(0 16)"><g class="drops" fill="#8fc7e8"><path d="M76 -14q-4 6 0 8q4-2 0-8Z"/><path d="M84 -14q-4 6 0 8q4-2 0-8Z"/><path d="M80 -14q-4 6 0 8q4-2 0-8Z"/></g><g class="can" stroke="#2f4a5c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M143 -32Q160 -30 154 -14Q150 -6 142 -8" fill="none"/><path d="M112 -12L90 -32L86 -28L110 -2Z" fill="#7fb0cf"/><path d="M84 -24L94 -36" fill="none" stroke-width="5"/><path d="M110 -36H144L141 0H113Z" fill="#9cc9e3"/><path d="M116 -36Q127 -50 138 -36" fill="none"/></g></g><g class="euros" text-anchor="middle"><text x="26" y="18">€</text><text x="62" y="4">€</text><text x="102" y="8">€</text></g></svg><span class="pixel-plant" aria-hidden="true"></span></div>
+<p>El que em va sorprendre és que se’n parlés tan poc. O potser sí que se’n parlava i era jo, que no escoltava.</p>
+<p>Perquè pistes no me’n van faltar. El 2017 tenia companys de feina obsessionats amb el Bitcoin i jo, ni cas. Algun pessic sí que me l’hauria pogut emportar.</p>
+<p>I encara és pitjor: treballava de desenvolupadora de software en un banc català i part de la meva feina era adaptar a l’aplicació mòbil els plans de pensions i la MiFID II, la normativa europea que protegeix qui inverteix. Sentia termes d’inversió cada dia. Ho tenia davant dels nassos i no ho veia.</p>
+<p>Va haver d’arribar el 2024. Em van acomiadar, em va entrar una bona quantitat pel temps que feia que hi treballava i vaig pensar que potser ja tocava. Ara vaig dient a tothom que comenci a invertir, ni que siguin 50&nbsp;€ al mes, quan jo he sigut la primera a no fer-ho 🙈</p>
+<p>Sempre li estaré agraïda al meu amic Mikel per la xerrada improvisada sobre inversió que ens va fer un dels últims dies a l’oficina, just abans que ens acomiadessin. Ajuda molt veure que algú de confiança ja s’hi ha atrevit abans que tu.</p>
+<figure class="post-cover"><img class="tinted" src="/assets/blog/que-no-es-respiri-miseria-pissarra.png" alt="La xerrada a l’oficina: algú apunta productes d’inversió en una pissarra blanca" width="276" height="172" loading="lazy"></figure>
+<p>Així que tenia els diners de l’ERO (sí, així es diu «ERE» en català), algú que m’ensenyava com ho feia i l’atur per davant, qui sap quant de temps. I no em feia gaire gràcia haver de gastar els estalvis que m’havia costat tants anys aconseguir.</p>
+<p>Vaig deixar una part de coixí i, amb la resta, vaig començar a invertir. En quasi tot: fons indexats, accions individuals, crowdfunding, crowdlending, comptes remunerats, pla de pensions…</p>
+<h2>Les tres caixes</h2>
+<p>A la xerrada vam repartir els estalvis en tres caixes:</p>
+<figure><img src="/assets/blog/que-no-es-respiri-miseria-caixes.jpg" alt="Pàgina de la presentació amb les tres caixes d’estalvi: emergències, somnis i futur" width="1152" height="648" loading="lazy"></figure>
+<ul>
+<li><strong>Emergències:</strong> el coixí per als imprevistos.</li>
+<li><strong>Somnis:</strong> un viatge, una reforma, canviar de cotxe o simplement donar-nos algun caprici.</li>
+<li><strong>Futur:</strong> els diners que sabem que no necessitarem durant molts anys i que podem posar a treballar.</li>
+</ul>
+<p>Quan ho vaig entendre, em va resultar molt més fàcil decidir què fer amb els meus diners. I no cal que tothom ho reparteixi igual: depèn del moment en què et trobis.</p>
+<h2>El fons d’emergència</h2>
+<p>Són uns diners que tens a mà per si les coses es compliquen. Sovint es recomana tenir l’equivalent a les despeses bàsiques de 3 a 6 mesos. Amb números s’entén millor:</p>
+<figure><img src="/assets/blog/que-no-es-respiri-miseria-fons.jpg" alt="Cas pràctic de la presentació: amb 1.400 € de despeses bàsiques al mes, el fons d’emergència és de 4.200 € per a 3 mesos i de 8.400 € per a 6 mesos" width="1152" height="648" loading="lazy"></figure>
+<p>No cal seguir-ho al peu de la lletra, però t’evita haver de vendre inversions just quan no toca.</p>
+<h2>Separar els diners just quan cobres</h2>
+<p>Si només us quedeu amb una idea de la xerrada, que sigui aquesta:</p>
+<blockquote><p>“Estalviar no és el que et sobra a final de mes, és el que separes just quan cobres.”</p></blockquote>
+<p>Us juro que no torno a autocitar-me.</p>
+<p>No cal començar amb gaire. És millor una quantitat petita que puguis mantenir cada mes que una de gran que et duri dos mesos.</p>
+<h2>La rutina mensual</h2>
+<p>Cada principi de mes miro quant tinc, on ho tinc i com ha canviat respecte al mes anterior. Vaig començar apuntant-ho en un full de càlcul, després vaig passar a Looker Studio per veure-ho en gràfics i ara tinc <a href="/projects/">una app feta per Claude</a>.</p>
+<p>Amb el temps hi vam afegir el patrimoni de la meva parella i ara ho revisem juntes.</p>
+<p>No cal mirar la borsa cada dia ni convertir-se en una experta en finances. Amb una estona al mes n’hi ha prou.</p>
+</article><nav class="next-post" aria-label="Post navigation" lang="en"><span>Next post</span><a href="/blog/how-to-support-your-team-during-a-layoff">How to Support Your Team During a Layoff →</a></nav></main><button class="color-toggle" type="button" aria-label="Photos in colour" aria-pressed="false" hidden><img src="/assets/star.svg" alt="" width="26" height="26"></button>
+<script src="/blog.js?v=87898c6c"></script><script>(()=>{const p=document.querySelector('.happy-plant'),t=document.querySelector('.color-toggle'),sync=()=>p.classList.toggle('retro',t.getAttribute('aria-pressed')!=='true');sync();new MutationObserver(sync).observe(t,{attributes:true,attributeFilter:['aria-pressed']});if(!('IntersectionObserver' in window))return;p.classList.add('ready');new IntersectionObserver(([e])=>{if(e.intersectionRatio>=.6)p.classList.add('grow');else if(!e.isIntersecting)p.classList.remove('grow')},{threshold:[0,.6]}).observe(p)})()</script></body></html>
