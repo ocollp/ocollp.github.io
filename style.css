@@ -273,3 +273,5 @@ body{min-height:100vh;min-height:100dvh}
 .thumb{display:block;width:96px;height:96px}
 .post-list li:hover .thumb-frame{box-shadow:0 -3px 0 var(--tint),0 3px 0 var(--tint),-3px 0 0 var(--tint),3px 0 0 var(--tint)}
 @media(max-width:600px){.post-list li{gap:18px}}
+.lead:has(+.project-list){margin-bottom:28px}
+.projects-end h2+.wilted-plant{margin-top:-16px}
