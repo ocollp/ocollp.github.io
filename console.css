@@ -102,8 +102,8 @@ body.warping .peek{opacity:0!important;transition:opacity .2s}
 /* 3. Menu */
 .menu-screen{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;visibility:hidden}
 .screen.ready .menu-screen{visibility:visible}
-.game-menu{display:flex;flex-direction:column;gap:4.4cqw;width:max-content;margin:0 0 5cqw 7cqw;padding:0;list-style:none}
-.game-menu a{position:relative;display:block;padding:0 7.6cqw;font-size:5.8cqw;line-height:1.4;color:var(--lcd0);text-decoration:none}
+.game-menu{display:flex;flex-direction:column;gap:5cqw;width:max-content;margin:0 0 8cqw 7cqw;padding:0;list-style:none}
+.game-menu a{position:relative;display:block;margin:0;padding:0 7.6cqw;font-size:5.8cqw;line-height:1.4;color:var(--lcd0);text-decoration:none}
 .game-menu a.selected{color:var(--yellow);outline:0}
 .game-menu a.selected::before{content:"▶";position:absolute;left:0;top:.6cqw;font-size:4.4cqw}
 .menu-screen .press{position:absolute;inset:auto 0 5cqw;text-align:center;font-size:3.8cqw;line-height:1;color:var(--lcd1);animation:press-blink 1.2s steps(1) infinite}
@@ -114,6 +114,20 @@ body.warping .peek{opacity:0!important;transition:opacity .2s}
 .game-over span{font-size:4.2cqw;animation:press-blink 1s steps(1) infinite}
 .screen.over .game-over{display:flex;animation:over-in .6s steps(6) both}
 @keyframes over-in{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+
+/* Snake */
+.snake{position:absolute;inset:0;z-index:3;display:none;background:var(--lcd3)}
+.screen.snake-on .snake{display:block}
+.screen.snake-on{touch-action:none;cursor:pointer}
+.snake-top{display:flex;justify-content:space-between;align-items:center;height:8.3cqw;padding:0 3cqw;font-size:4.2cqw;line-height:1;border-bottom:.6cqw solid var(--tint);box-sizing:border-box}
+.snake-best{color:var(--lcd1)}
+.snake canvas{display:block;width:100%;height:calc(100cqh - 8.3cqw);image-rendering:pixelated}
+.snake-hint{position:absolute;inset:auto 0 12cqw;text-align:center;font-size:4.6cqw;line-height:1;animation:press-blink 1s steps(1) infinite}
+.snake-end{display:none;font-size:4.2cqw;line-height:2}
+.snake-end b{display:block;margin-bottom:2cqw;font-weight:400;color:var(--yellow)}
+.screen.snake-over .game-over{display:flex;gap:5cqw;animation:over-in .6s steps(6) both}
+.screen.snake-over .press-start{display:none}
+.screen.snake-over .snake-end{display:block}
 
 /* Zoom into the screen when opening Blog or Projects */
 body.warping .handheld{will-change:transform;z-index:10}

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Olga Coll</title><meta name="description" content="Born in Menorca, based in Barcelona. I studied software development, somehow ended up writing prompts, and am still figuring out what I&#x27;m doing in tech."><meta property="og:type" content="website"><meta property="og:site_name" content="Olga Coll"><meta property="og:title" content="Olga Coll"><meta property="og:description" content="Born in Menorca, based in Barcelona. I studied software development, somehow ended up writing prompts, and am still figuring out what I&#x27;m doing in tech."><meta property="og:url" content="https://ocollp.github.io/"><meta property="og:image" content="https://ocollp.github.io/assets/share.jpg?v=5"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Olga Coll, next to a see-through purple Game Girl console"><meta name="twitter:card" content="summary_large_image"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"><script src="/theme.js?v=231a1a94"></script><link rel="stylesheet" href="/style.css?v=db8a0d8b"><link rel="stylesheet" href="/console.css?v=bf9c4f5e"><link rel="icon" href="/favicon-32.png?v=3" type="image/png" sizes="32x32"><link rel="icon" href="/favicon.png?v=3" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Olga Coll</title><meta name="description" content="Born in Menorca, based in Barcelona. I studied software development, somehow ended up writing prompts, and am still figuring out what I&#x27;m doing in tech."><meta property="og:type" content="website"><meta property="og:site_name" content="Olga Coll"><meta property="og:title" content="Olga Coll"><meta property="og:description" content="Born in Menorca, based in Barcelona. I studied software development, somehow ended up writing prompts, and am still figuring out what I&#x27;m doing in tech."><meta property="og:url" content="https://ocollp.github.io/"><meta property="og:image" content="https://ocollp.github.io/assets/share.jpg?v=5"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Olga Coll, next to a see-through purple Game Girl console"><meta name="twitter:card" content="summary_large_image"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"><script src="/theme.js?v=231a1a94"></script><link rel="stylesheet" href="/style.css?v=2cef3be0"><link rel="stylesheet" href="/console.css?v=7b66c632"><link rel="icon" href="/favicon-32.png?v=3" type="image/png" sizes="32x32"><link rel="icon" href="/favicon.png?v=3" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3"></head>
 <body>
 <header><nav class="nav" aria-label="Main"><a class="brand" href="/">Olga Coll</a><div class="links"><a class="home-link" href="/" aria-current="page">Home</a><a href="/projects/">Projects</a><a href="/favs/">Favs</a><a href="/blog/">Blog</a></div></nav></header>
 <main class="home">
@@ -23,11 +23,17 @@
           <li><a href="/projects/">PROJECTS</a></li>
           <li><a href="/favs/">FAVS</a></li>
           <li><a href="/blog/">BLOG</a></li>
+          <li><a href="#" class="play-snake" role="button">SNAKE</a></li>
           <li><a href="#" class="back" role="button">BACK</a></li>
         </ul></nav>
         <p class="press" aria-hidden="true">PRESS A</p>
       </div>
-      <div class="game-over" aria-hidden="true"><p>GAME<br>OVER</p><span>PRESS START</span></div>
+      <div class="snake" aria-hidden="true">
+        <p class="snake-top"><span class="snake-score">00</span><span class="snake-best">HI 00</span></p>
+        <canvas width="160" height="130"></canvas>
+        <p class="snake-hint"></p>
+      </div>
+      <div class="game-over" aria-hidden="true"><p>GAME<br>OVER</p><span class="press-start">PRESS START</span><div class="snake-end"><b class="snake-result"></b>A AGAIN<br>B MENU</div></div>
     </div>
     <img class="wordmark" src="/assets/game-girl-color-logo.webp" alt="Game Girl Color" width="1538" height="154">
   </div>
@@ -44,5 +50,6 @@
 </div>
 <p class="sr-only" lang="en">Born in Menorca, based in Barcelona. I studied software development, somehow ended up writing prompts, and am still figuring out what I'm doing in tech.</p>
 </main>
-<script src="/home.js?v=e490e695"></script>
+<script src="/snake.js?v=726422c1"></script>
+<script src="/home.js?v=2bebdbe5"></script>
 </body></html>

@@ -23,6 +23,8 @@
     stage.append(el);
     return { slot, el, screen: el.querySelector('.screen'), text: el.querySelector('.about-text'), links: [...el.querySelectorAll('.game-menu a')] };
   });
+  const playing = () => screen.classList.contains('snake-on');
+  const snake = createSnake(stage, () => screen.classList.add('snake-over'));
   const dress = () => peeks.forEach((p) => { p.el.dataset.shell = shellAt(p.slot); });
   const mirror = () => peeks.forEach((p) => {
     p.screen.className = screen.className;
@@ -77,6 +79,7 @@
     frame = requestAnimationFrame(tick);
   };
   const nextShell = (d) => {
+    snake.pause();
     if (reduced) { paint(d); return; }
     measure();
     mirror();
@@ -87,7 +90,7 @@
   let drag = null;
   let draggedAt = 0;
   stage.addEventListener('pointerdown', (e) => {
-    if (!e.isPrimary || e.button || document.body.classList.contains('warping')) return;
+    if (playing() || !e.isPrimary || e.button || document.body.classList.contains('warping')) return;
     drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, last: e.clientX, t: e.timeStamp, on: false };
   });
   stage.addEventListener('pointermove', (e) => {
@@ -152,7 +155,8 @@
 
   const ready = () => {
     clearTimeout(timer);
-    screen.classList.remove('booting', 'about-on', 'typed');
+    snake.stop();
+    screen.classList.remove('booting', 'about-on', 'typed', 'snake-on', 'snake-over');
     screen.classList.add('ready');
   };
 
@@ -197,7 +201,8 @@
 
   const boot = () => {
     clearTimeout(timer);
-    screen.classList.remove('ready', 'over', 'about-on', 'typed');
+    snake.stop();
+    screen.classList.remove('ready', 'over', 'about-on', 'typed', 'snake-on', 'snake-over');
     screen.classList.add('booting');
     void screen.offsetWidth;
   };
@@ -210,7 +215,8 @@
 
   const gameOver = () => {
     clearTimeout(timer);
-    screen.classList.remove('booting', 'ready', 'about-on', 'typed');
+    snake.stop();
+    screen.classList.remove('booting', 'ready', 'about-on', 'typed', 'snake-on', 'snake-over');
     screen.classList.add('over');
   };
   screen.addEventListener('click', (e) => { if (!e.target.closest('a')) advance(); });
@@ -218,7 +224,38 @@
     if (screen.classList.contains('over')) boot(); else gameOver();
   }));
 
+  const startSnake = () => {
+    screen.classList.remove('ready', 'snake-over');
+    screen.classList.add('snake-on');
+    snake.start();
+  };
+  // While playing, the d-pad steers: A or Start pauses (or plays again), B goes back to the menu.
+  const pressSnake = (key) => {
+    const over = screen.classList.contains('snake-over');
+    if (key === 'b') ready();
+    else if (key === 'select') nextShell(1);
+    else if (key === 'a' || key === 'start') { if (over) startSnake(); else snake.toggle(); }
+    else if (!over) snake.turn(key);
+  };
+  // Swiping on the screen steers too, and a tap is the A button.
+  let swipe = null;
+  screen.addEventListener('pointerdown', (e) => { swipe = playing() && e.isPrimary ? { x: e.clientX, y: e.clientY, moved: false } : null; });
+  addEventListener('pointermove', (e) => {
+    if (!swipe || !e.isPrimary || !playing()) return;
+    const dx = e.clientX - swipe.x;
+    const dy = e.clientY - swipe.y;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 16) return;
+    swipe = { x: e.clientX, y: e.clientY, moved: true };
+    pressSnake(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'));
+  });
+  addEventListener('pointerup', (e) => {
+    if (swipe && !swipe.moved && playing() && screen.contains(e.target)) pressSnake('a');
+    swipe = null;
+  });
+  addEventListener('pointercancel', () => { swipe = null; });
+
   const press = (key) => {
+    if (playing()) { pressSnake(key); return; }
     // Left and right move the consoles, whatever is on screen; up and down are for the menu.
     if (key === 'select' || key === 'right') { nextShell(1); return; }
     if (key === 'left') { nextShell(-1); return; }
@@ -235,9 +272,13 @@
   };
 
   device.querySelectorAll('[data-key]').forEach((btn) => {
-    btn.addEventListener('click', () => press(btn.dataset.key));
+    const steers = btn.closest('.dpad');
+    // Steering can't wait for the finger to lift. A click without a pointer (detail 0) is the keyboard.
+    btn.addEventListener('pointerdown', () => { if (steers && playing()) press(btn.dataset.key); });
+    btn.addEventListener('click', (e) => { if (!(steers && playing() && e.detail)) press(btn.dataset.key); });
   });
   device.querySelector('.game-menu .back').addEventListener('click', (e) => { e.preventDefault(); boot(); });
+  device.querySelector('.game-menu .play-snake').addEventListener('click', (e) => { e.preventDefault(); startSnake(); });
   links.forEach((a, n) => {
     a.addEventListener('focus', () => select(n));
     a.addEventListener('mouseenter', () => select(n));
